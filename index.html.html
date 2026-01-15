@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>University of Calicut – FYUGP Result</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#f2f4f7;
+}
+.header{
+  background:#2f5597;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+.box{
+  width:420px;
+  margin:40px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:6px;
+  box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+label{font-size:14px;color:#555;}
+select,input{
+  width:100%;
+  padding:10px;
+  margin:6px 0 15px;
+}
+button{
+  width:100%;
+  padding:10px;
+  background:#2f5597;
+  color:#fff;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+#page2{display:none;}
+.fail{
+  color:#b30000;
+  font-size:22px;
+  margin-top:20px;
+  text-align:center;
+}
+.watermark{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(-30deg);
+  font-size:80px;
+  color:rgba(0,0,0,0.08);
+  pointer-events:none;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>University of Calicut</h2>
+  <p>Four Year Undergraduate Programme (FYUGP)</p>
+  <p>First Semester Examination Result</p>
+</div>
+
+<!-- PAGE 1 -->
+<div class="box" id="page1">
+  <h3 style="text-align:center;">Result Portal</h3>
+
+  <label>College</label>
+  <input type="text" value="Muhammed Abdurahiman Memorial Orphanage College" readonly>
+
+  <label>Programme</label>
+  <select id="course">
+    <option>B.A English</option>
+    <option>B.A History</option>
+    <option>B.A Economics</option>
+    <option>B.A Advertising & Sales Management</option>
+    <option>B.B.A</option>
+    <option>B.Com</option>
+    <option>B.Sc Polymer Chemistry</option>
+    <option>B.Sc Microbiology</option>
+    <option>B.Sc Physics</option>
+    <option>B.Sc Computer Science</option>
+    <option>B.Sc Mathematics</option>
+  </select>
+
+  <label>Register Number</label>
+  <input type="text" id="regno" placeholder="Enter Register Number" required>
+
+  <label>Date of Birth</label>
+  <input type="date" id="dob" required>
+
+  <button onclick="showResult()">Submit</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="box" id="page2">
+  <h3 style="text-align:center;">Result</h3>
+  <hr>
+
+  <p><b>College:</b> Muhammed Abdurahiman Memorial Orphanage College</p>
+  <p><b>Register No:</b> <span id="r"></span></p>
+  <p><b>Date of Birth:</b> <span id="d"></span></p>
+  <p><b>Programme:</b> <span id="c"></span></p>
+
+  <div class="fail">
+    RESULT : FAILED / SUPPLEMENTARY 🙂  
+  </div>
+
+  <p style="text-align:center;">Better luck next time 😅</p>
+</div>
+
+<div class="watermark" id="wm">Pranked by Chapie 😈</div>
+
+<script>
+function showResult(){
+  document.getElementById("r").innerText =
+    document.getElementById("regno").value;
+  document.getElementById("d").innerText =
+    document.getElementById("dob").value;
+  document.getElementById("c").innerText =
+    document.getElementById("course").value;
+
+  document.getElementById("page1").style.display="none";
+  document.getElementById("page2").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("wm").style.display="block";
+  },1500);
+}
+</script>
+
+</body>
+</html>
